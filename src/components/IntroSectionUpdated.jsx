@@ -103,7 +103,7 @@ export default function IntroSectionUpdated() {
           Search by keyword or browse programs by selecting an area of study,
           degree type, and/or format. A full list of{" "}
           <a href="/" className="underline">
-            undergraduate accelerated/dual degree programs
+            undergraduate accelerated/dual-degree programs
           </a>{" "}
           is also available.
         </motion.div>
