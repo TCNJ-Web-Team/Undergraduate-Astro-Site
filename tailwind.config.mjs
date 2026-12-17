@@ -9,6 +9,7 @@ export default {
       screens: {
         xl: "1920px", // Custom size for extra-large screens
         lg: "1281px", // Custom size for large screens
+        lgMdLg: "1175px", // Custom size for large screens
         lgMd: "1050px", // Custom size for medium screens
         md: "900px", // Custom size for medium screens
         smMd: "650px", // Custom size for small screens

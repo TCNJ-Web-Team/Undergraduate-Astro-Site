@@ -42,6 +42,16 @@ const GraduateHero: React.FC<GraduateHeroProps> = ({
   // console.log(heroImgDesktop);
   return (
     <div className="relative w-full overflow-hidden">
+      <div
+        className="absolute z-50 text-center text-black right-[20px] left-[55px] bottom-[35px] smMd:bottom-[50px] smMd:right-[82px] smMd:left-[82px] bg-tcnjyellow p-[25px] 
+      w-auto lgMdLg:left-[125px] lgMdLg:right-0 lgMdLg:w-auto
+      "
+      >
+        <p className="text-[18px] leading-[25px] smMd:text-[18px] smMd:leading-[25px] lgMd:text-[19px] lgMd:leading-[40px] lg:lgMd:leading-[45px] text-center uppercase font-interstate max-w-[420px] mx-auto lgMd:max-w-none">
+          Our upcoming CACREP accreditation site visit is officially scheduled
+          for March 8–10, 2027!
+        </p>
+      </div>
       {heroImgDesktop &&
       heroImgDesktop.sourceUrl &&
       heroImgDesktop.sourceUrl !==
