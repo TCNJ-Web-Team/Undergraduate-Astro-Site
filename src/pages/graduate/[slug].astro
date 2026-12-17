@@ -418,21 +418,15 @@ const schemaJson = graduateSchema
   image={socialSourceUrl}
   includeHubSpot={true}
 >
-  {
-    schemaJson && (
-      <script
-        type="application/ld+json"
-        is:inline
-        set:html={schemaJson}
-      />
-    )
-  }
+  {schemaJson && (
+    <script type="application/ld+json" is:inline set:html={schemaJson} />
+  )}
   <NavigationBarGrad
     additionalMenuItems={lowerContent}
     customCtaButtons={customCtaButtons}
-    cmhcCheck={slug === "clinical-mental-health-counseling-ma-online"
-      ? true
-      : false}
+    cmhcCheck={
+      slug === "clinical-mental-health-counseling-ma-online" ? true : false
+    }
     client:visible
   />
   <main class="font-domine text-darkgrey overflow-hidden">
@@ -463,13 +457,14 @@ const schemaJson = graduateSchema
         lg:text-[18px]
                 lg:leading-[21px]"
         >
-          <a href="https://graduate.tcnj.edu" class="yellow-bg-text"
-            >Graduate Home</a
-          > / <a href="/graduate" class="yellow-bg-text"
-            >Explore Graduate Programs</a
-          > / <span class="font-bold">
-            {title}
-          </span>
+          <a href="https://graduate.tcnj.edu" class="yellow-bg-text">
+            Graduate Home
+          </a>{" "}
+          /{" "}
+          <a href="/graduate" class="yellow-bg-text">
+            Explore Graduate Programs
+          </a>{" "}
+          / <span class="font-bold">{title}</span>
         </p>
 
         <AnimatedTitle
@@ -483,6 +478,7 @@ const schemaJson = graduateSchema
       ${acceleratedSubtitle ? "mt-[35px] sm:mt-[39px] md:mt-[55px]" : "mt-[42px] sm:mt-[40px] md:mt-[50px] "}`
       >
         <GraduateHero
+          slug={slug}
           oldHeroName={oldHeroName}
           heroImgMobileWebp={heroImgMobileWebp}
           heroImgMobile={heroImgMobile}
@@ -528,22 +524,22 @@ const schemaJson = graduateSchema
           md:max-w-none"
         >
           <TopOption
-            heading={repeaterDegrees && repeaterDegrees.length > 1
-              ? "Degrees"
-              : "Degree"}
+            heading={
+              repeaterDegrees && repeaterDegrees.length > 1
+                ? "Degrees"
+                : "Degree"
+            }
             imgSrc="ribbon"
           >
-            {
-              Array.isArray(repeaterDegrees)
-                ? repeaterDegrees.map((degree, index) => (
-                    <span
-                      class={`block ${index >= 1 ? "mt-[4px] lg:mt-[6px]" : ""}`}
-                    >
-                      {degree.degreeName}
-                    </span>
-                  ))
-                : null
-            }
+            {Array.isArray(repeaterDegrees)
+              ? repeaterDegrees.map((degree, index) => (
+                  <span
+                    class={`block ${index >= 1 ? "mt-[4px] lg:mt-[6px]" : ""}`}
+                  >
+                    {degree.degreeName}
+                  </span>
+                ))
+              : null}
           </TopOption>
 
           <TopOptionNew
@@ -551,46 +547,42 @@ const schemaJson = graduateSchema
             school={school}
             heading={school && school.length > 1 ? "Schools" : "School"}
             imgSrc="building"
-            techEdMarginCheck={slug === "technology-engineering-education"
-              ? true
-              : false}
+            techEdMarginCheck={
+              slug === "technology-engineering-education" ? true : false
+            }
           >
             {school}
           </TopOptionNew>
           <!-- <TopOptionNew client:load department={department} heading={department && department.length > 1 ? 'Departments' : "Department"} imgSrc="departments">
             {school}
           </TopOptionNew> -->
-          {
-            department && (
-              <TopOption
-                client:load
-                heading={
-                  department && department.length > 1
-                    ? "Departments"
-                    : "Department"
-                }
-                department={department}
-                imgSrc="departments"
-              />
-            )
-          }
+          {department && (
+            <TopOption
+              client:load
+              heading={
+                department && department.length > 1
+                  ? "Departments"
+                  : "Department"
+              }
+              department={department}
+              imgSrc="departments"
+            />
+          )}
         </div>
       </div>
     </div>
 
-    {
-      announcementBar.announcementStartDate &&
-        announcementBar.announcementText && (
-          <AnnouncementBar
-            copy={announcementBar.announcementText}
-            start={announcementBar.announcementStartDate}
-            end={announcementBar.announcementEndDate}
-            link={announcementBar.accouncementLink}
-            linkText={announcementBar.announcementLinkText}
-            client:idle
-          />
-        )
-    }
+    {announcementBar.announcementStartDate &&
+      announcementBar.announcementText && (
+        <AnnouncementBar
+          copy={announcementBar.announcementText}
+          start={announcementBar.announcementStartDate}
+          end={announcementBar.announcementEndDate}
+          link={announcementBar.accouncementLink}
+          linkText={announcementBar.announcementLinkText}
+          client:idle
+        />
+      )}
 
     <div
       class="bg-tcnjyellow w-auto
@@ -602,15 +594,13 @@ const schemaJson = graduateSchema
     md:pr-[35px]"
     >
       <!-- CLINICAL MENTAL HEALTH COUNSELING MA ONLINE -->
-      {
-        slug === "clinical-mental-health-counseling-ma-online" && (
-          // <script src="https://admiss.info/edu/v1/form.js?display=modal&pid=13292&formname=inq-cmhc" defer></script>
-          <script
-            src="https://admiss.info/edu/v1/form.js?pid=13292&formname=inq-cmhc"
-            defer
-          />
-        )
-      }
+      {slug === "clinical-mental-health-counseling-ma-online" && (
+        // <script src="https://admiss.info/edu/v1/form.js?display=modal&pid=13292&formname=inq-cmhc" defer></script>
+        <script
+          src="https://admiss.info/edu/v1/form.js?pid=13292&formname=inq-cmhc"
+          defer
+        />
+      )}
       <div class="lg:max-w-[70.5rem] md:max-w-[920px] m-auto">
         <AtAGlanceGrad
           programAtAGlance={programAtAGlance}
@@ -620,58 +610,53 @@ const schemaJson = graduateSchema
         <ProgramDetailsGrad programDetails={programDetails} client:load />
       </div>
     </div>
-    {
-      videos && videos.length > 0 && videos[0].videoUrl && (
-        <div class="sm:px-[35px] bg-tcnjyellow ">
-          <div
-            class={`w-full ${
-              videos.length === 2
-                ? " gradient-yellow-white-25 sm:gradient-yellow-white-75  md:gradient-yellow-white-50 "
-                : videos.length === 3
-                  ? "gradient-yellow-white-50 sm:gradient-yellow-white-85  md:gradient-yellow-white-82"
-                  : "gradient-yellow-white-50"
-            }`}
-          >
-            <div class="lg:max-w-[70.5rem] md:max-w-[920px] m-auto px-[35px] sm:px-[45px] lgMd:px-0 ">
-              {videos.length < 3 ? (
-                <div class="flex flex-col gap-[25px] md:flex-row">
-                  {videos.map((video, index) => (
-                    <VideoPlayerBody
-                      data-key={index}
-                      videoUrl={video.videoUrl}
-                      posterImage={video?.posterImage?.sourceUrl}
-                      captionUrl={video?.captionUrl}
-                      client:load
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div
-                  class={`flex flex-col sm:grid gap-[25px] sm:grid-cols-2 lg:grid-cols-3 ${videos.length === 3 ? `lg:gap-x-[40px] lg:gap-y-[22px]` : ``}`}
-                >
-                  {videos.map((video, index) => (
-                    <VideoPlayerBody
-                      data-key={index}
-                      videoUrl={video.videoUrl}
-                      posterImage={video.posterImage.sourceUrl}
-                      captionUrl={video.captionUrl}
-                      indexNumber={index}
-                      videosLength={videos.length}
-                      client:load
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
+    {videos && videos.length > 0 && videos[0].videoUrl && (
+      <div class="sm:px-[35px] bg-tcnjyellow">
+        <div
+          class={`w-full ${
+            videos.length === 2
+              ? " gradient-yellow-white-25 sm:gradient-yellow-white-75  md:gradient-yellow-white-50 "
+              : videos.length === 3
+                ? "gradient-yellow-white-50 sm:gradient-yellow-white-85  md:gradient-yellow-white-82"
+                : "gradient-yellow-white-50"
+          }`}
+        >
+          <div class="lg:max-w-[70.5rem] md:max-w-[920px] m-auto px-[35px] sm:px-[45px] lgMd:px-0">
+            {videos.length < 3 ? (
+              <div class="flex flex-col gap-[25px] md:flex-row">
+                {videos.map((video, index) => (
+                  <VideoPlayerBody
+                    data-key={index}
+                    videoUrl={video.videoUrl}
+                    posterImage={video?.posterImage?.sourceUrl}
+                    captionUrl={video?.captionUrl}
+                    client:load
+                  />
+                ))}
+              </div>
+            ) : (
+              <div
+                class={`flex flex-col sm:grid gap-[25px] sm:grid-cols-2 lg:grid-cols-3 ${videos.length === 3 ? `lg:gap-x-[40px] lg:gap-y-[22px]` : ``}`}
+              >
+                {videos.map((video, index) => (
+                  <VideoPlayerBody
+                    data-key={index}
+                    videoUrl={video.videoUrl}
+                    posterImage={video.posterImage.sourceUrl}
+                    captionUrl={video.captionUrl}
+                    indexNumber={index}
+                    videosLength={videos.length}
+                    client:load
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
-      )
-    }
+      </div>
+    )}
     <!-- <div class="bg-tcnjyellow w-auto"> -->
-    <div
-      class="sm:border-x-[35px] border-tcnjyellow bg-white w-full h-[75px] sm:h-[100px] md:h-0"
-    >
-    </div>
+    <div class="sm:border-x-[35px] border-tcnjyellow bg-white w-full h-[75px] sm:h-[100px] md:h-0"></div>
     <!-- </div> -->
 
     <div
@@ -709,27 +694,21 @@ const schemaJson = graduateSchema
     >
       <div class="m-auto bg-white pb-[75px] sm:pb-[75px] md:pb-[150px]">
         <div class="lg:max-w-[70.5rem] md:max-w-[920px] m-auto">
-          {
-            lowerContent && (
-              <LowerContent
-                lowerContent={lowerContent}
-                quote={quoteContentArea}
-              />
-            )
-          }
-          {
-            !lowerContent && (
-              <div
-                class="
-          h-[0px]
+          {lowerContent && (
+            <LowerContent
+              lowerContent={lowerContent}
+              quote={quoteContentArea}
+            />
+          )}
+          {!lowerContent && (
+            <div
+              class="h-[0px]
           mt-[-7px]
           md:mt-[0px]
           md:h-[46px]
-          lg:h-[33px]
-          "
-              />
-            )
-          }
+          lg:h-[33px]"
+            />
+          )}
         </div>
         <div class="lg:max-w-[70.5rem] lg:m-auto">
           <!-- {
@@ -737,14 +716,12 @@ const schemaJson = graduateSchema
               <RelatedProgSlider learnMoreList={learnMoreList} client:idle />
             )
           } -->
-          {
-            learnMoreList && (
-              <GradRelatedPrograms learnMoreList={learnMoreList} client:idle />
-            )
-          }
+          {learnMoreList && (
+            <GradRelatedPrograms learnMoreList={learnMoreList} client:idle />
+          )}
         </div>
       </div>
     </div>
     <NextStepFooter customCtaButtons={customCtaButtons} client:visible />
-  </main></Layout
->
+  </main>
+</Layout>
